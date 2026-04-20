@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0A3D1F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KPK MCQ">
+<meta name="description" content="KPK Teacher Test Preparation by Mehtab Ali Shah — PST CT PET SST DM — Free Offline App">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>KPK Teacher MCQ — Mehtab Ali Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:#0A3D1F;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+
+/* ═══════════════════════════════════════════════════
+   VARIABLES
+═══════════════════════════════════════════════════ */
+:root{
+  --p1:#0A3D1F;
+  --p2:#145A32;
+  --p3:#1E8449;
+  --p4:#27AE60;
+  --p5:#52BE80;
+  --pa:#F0B429;
+  --pa2:#FFF3CD;
+  --pb:#1565C0;
+  --pb2:#E3F2FD;
+  --pr:#C0392B;
+  --pr2:#FFEBEE;
+  --pp:#6C3483;
+  --pp2:#F3E5F5;
+  --pt:#00695C;
+  --pt2:#E0F2F1;
+  --surface:#FFFFFF;
+  --surf2:#F8FAF8;
+  --surf3:#EEF5EE;
+  --text1:#0D0D0D;
+  --text2:#2C2C2C;
+  --text3:#666666;
+  --text4:#999999;
+  --border:#E2E8E2;
+  --shadow1:0 1px 4px rgba(0,0,0,0.08);
+  --shadow2:0 4px 16px rgba(0,0,0,0.12);
+  --shadow3:0 8px 32px rgba(0,0,0,0.16);
+  --r1:8px;
+  --r2:14px;
+  --r3:20px;
+  --r4:28px;
+}
+
+/* ═══════════════════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════════════════ */
+#app{
+  width:100%;max-width:430px;height:100vh;
+  margin:0 auto;
+  background:var(--surf2);
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+}
+
+/* ═══════════════════════════════════════════════════
+   SCREENS
+═══════════════════════════════════════════════════ */
+.screen{display:none;flex-direction:column;flex:1;min-height:0;}
+.screen.active{display:flex;}
+.scroller{
+  flex:1;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+}
+.scroller::-webkit-scrollbar{display:none;}
+
+/* ═══════════════════════════════════════════════════
+   HERO HEADER
+═══════════════════════════════════════════════════ */
+.hero{
+  background:linear-gradient(160deg,var(--p1) 0%,var(--p2) 50%,#0F4D2A 100%);
+  padding:20px 20px 28px;
+  position:relative;overflow:hidden;
+  flex-shrink:0;
+}
+.hero::before{
+  content:'';position:absolute;
+  top:-60px;right:-40px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(39,174,96,0.25) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;
+  bottom:-40px;left:-20px;
+  width:160px;height:160px;
+  background:radial-gradient(circle,rgba(240,180,41,0.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.hero-brand{display:flex;align-items:center;gap:10px;}
+.hero-logo{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--p4),var(--pa));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;color:#fff;
+  box-shadow:0 2px 10px rgba(39,174,96,0.5);
+  flex-shrink:0;
+}
+.hero-brand-text{}
+.hero-brand-text h2{font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:0.3px;}
+.hero-brand-text p{font-size:11px;color:rgba(255,255,255,0.55);margin-top:1px;}
+.hero-level{
+  background:linear-gradient(135deg,var(--pa),#E59400);
+  color:#fff;font-size:11px;font-weight:800;
+  padding:5px 12px;border-radius:20px;
+  box-shadow:0 2px 10px rgba(240,180,41,0.4);
+  white-space:nowrap;
+}
+.hero h1{
+  font-size:26px;font-weight:800;color:#fff;
+  line-height:1.2;margin-bottom:5px;
+  letter-spacing:-0.5px;
+}
+.hero-sub{font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:14px;}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.18);
+  color:rgba(255,255,255,0.9);
+  font-size:11px;font-weight:600;
+  padding:5px 11px;border-radius:20px;
+  backdrop-filter:blur(4px);
+}
+.hero-chip .dot{width:6px;height:6px;background:#69F0AE;border-radius:50%;}
+
+/* ═══════════════════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════════════════ */
+.search-outer{
+  padding:0 16px;
+  margin-top:-16px;
+  margin-bottom:12px;
+  position:relative;z-index:10;
+}
+.search-inner{
+  display:flex;align-items:center;gap:10px;
+  background:#fff;
+  border-radius:var(--r2);
+  padding:13px 16px;
+  box-shadow:var(--shadow3);
+  border:1.5px solid transparent;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.search-inner:focus-within{
+  border-color:var(--p4);
+  box-shadow:0 0 0 4px rgba(39,174,96,0.12),var(--shadow2);
+}
+.search-inner input{
+  flex:1;border:none;outline:none;
+  font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:500;color:var(--text1);background:transparent;
+}
+.search-inner input::placeholder{color:var(--text4);font-weight:400;}
+
+/* ═══════════════════════════════════════════════════
+   STAT CARDS
+═══════════════════════════════════════════════════ */
+.stat-row{display:flex;gap:10px;padding:0 16px 14px;}
+.stat-box{
+  flex:1;background:#fff;border-radius:var(--r2);
+  padding:14px 10px;text-align:center;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow1);
+}
+.stat-box .n{
+  font-size:22px;font-weight:800;color:var(--p2);
+  line-height:1;margin-bottom:4px;
+}
+.stat-box .l{font-size:11px;color:var(--text3);font-weight:500;}
+
+/* ═══════════════════════════════════════════════════
+   NOTICE CARD
+═══════════════════════════════════════════════════ */
+.notice{
+  margin:0 16px 14px;
+  background:linear-gradient(135deg,var(--pa2),#FFF9E6);
+  border:1px solid #F5C842;
+  border-radius:var(--r2);
+  padding:13px 15px;
+  display:flex;align-items:flex-start;gap:11px;
+}
+.notice-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--pa),#E59400);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(240,180,41,0.35);
+}
+.notice-text h4{font-size:13px;font-weight:700;color:#7D4E00;margin-bottom:2px;}
+.notice-text p{font-size:12px;color:#8B6000;line-height:1.5;}
+
+/* ═══════════════════════════════════════════════════
+   FEATURE BANNER
+═══════════════════════════════════════════════════ */
+.feat-banner{
+  margin:0 16px 14px;
+  background:linear-gradient(135deg,#0D47A1 0%,#1565C0 50%,#0D47A1 100%);
+  border-radius:var(--r2);
+  padding:16px 18px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;
+  box-shadow:0 4px 20px rgba(13,71,161,0.35);
+  transition:transform 0.15s,box-shadow 0.15s;
+  position:relative;overflow:hidden;
+}
+.feat-banner::before{
+  content:'';position:absolute;
+  top:-20px;right:-20px;
+  width:80px;height:80px;
+  background:radial-gradient(circle,rgba(255,255,255,0.1),transparent);
+}
+.feat-banner:active{transform:scale(0.98);}
+.feat-icon{font-size:30px;flex-shrink:0;}
+.feat-text h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:3px;}
+.feat-text p{font-size:12px;color:rgba(255,255,255,0.75);}
+.feat-arr{
+  margin-left:auto;flex-shrink:0;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;color:#fff;
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTION HEADERS
+═══════════════════════════════════════════════════ */
+.sec-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:4px 16px 10px;
+}
+.sec-hdr h3{font-size:15px;font-weight:800;color:var(--text1);}
+.sec-hdr span{font-size:12px;color:var(--p4);font-weight:600;}
+
+/* ═══════════════════════════════════════════════════
+   PILLS
+═══════════════════════════════════════════════════ */
+.pills{
+  display:flex;gap:8px;
+  padding:0 16px 12px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.pills::-webkit-scrollbar{display:none;}
+.pill{
+  white-space:nowrap;
+  padding:8px 18px;border-radius:20px;
+  font-size:12px;font-weight:700;
+  cursor:pointer;
+  border:1.5px solid var(--border);
+  color:var(--text3);background:#fff;
+  transition:all 0.15s;flex-shrink:0;
+  box-shadow:var(--shadow1);
+}
+.pill.on{
+  background:var(--p2);color:#fff;
+  border-color:var(--p2);
+  box-shadow:0 3px 12px rgba(20,90,50,0.35);
+}
+
+/* ═══════════════════════════════════════════════════
+   SUBJECT GRID
+═══════════════════════════════════════════════════ */
+.subj-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:0 16px 6px;
+}
+.subj-card{
+  background:#fff;
+  border-radius:var(--r2);
+  padding:16px 14px 14px;
+  cursor:pointer;
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow1);
+  position:relative;overflow:hidden;
+  transition:transform 0.15s,box-shadow 0.15s;
+  border-top-width:4px;
+}
+.subj-card:active{transform:scale(0.96);box-shadow:none;}
+.subj-card.sg{border-top-color:var(--p3);}
+.subj-card.sb{border-top-color:#1565C0;}
+.subj-card.so{border-top-color:var(--pa);}
+.subj-card.st{border-top-color:var(--pt);}
+.subj-card.sr{border-top-color:var(--pr);}
+.subj-card.sp{border-top-color:var(--pp);}
+.subj-card.sm{border-top-color:#E65100;}
+.subj-ic{font-size:26px;margin-bottom:10px;line-height:1;display:block;}
+.subj-name{font-size:13px;font-weight:700;color:var(--text1);line-height:1.3;margin-bottom:3px;}
+.subj-cnt{font-size:11px;color:var(--text3);font-weight:500;}
+.subj-badge{
+  position:absolute;top:9px;right:9px;
+  font-size:9px;font-weight:800;
+  padding:3px 7px;border-radius:8px;
+  letter-spacing:0.2px;
+}
+.bh{background:#FFF3F3;color:#C62828;}
+.bi{background:#EBF5FF;color:#1565C0;}
+.bn{background:#E8F8F0;color:#1B7A40;}
+
+/* ═══════════════════════════════════════════════════
+   QUICK ITEMS
+═══════════════════════════════════════════════════ */
+.quick-wrap{padding:0 16px;}
+.q-item{
+  background:#fff;border-radius:var(--r2);
+  padding:14px 16px;margin-bottom:10px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;border:1.5px solid var(--border);
+  box-shadow:var(--shadow1);
+  transition:transform 0.12s;
+}
+.q-item:active{transform:scale(0.98);}
+.q-ic{
+  width:46px;height:46px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.q-info{flex:1;}
+.q-info h4{font-size:14px;font-weight:700;color:var(--text1);margin-bottom:2px;}
+.q-info p{font-size:12px;color:var(--text3);}
+.q-arr{font-size:20px;color:var(--text4);font-weight:700;}
+
+/* ═══════════════════════════════════════════════════
+   BOTTOM NAV
+═══════════════════════════════════════════════════ */
+.bnav{
+  display:flex;
+  background:#fff;
+  border-top:1px solid var(--border);
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom));
+  flex-shrink:0;z-index:50;
+}
+.nb{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;gap:3px;
+  cursor:pointer;padding:5px 0;
+}
+.nb-ic{
+  width:28px;height:28px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.15s;
+}
+.nb.on .nb-ic{background:var(--surf3);}
+.nb-svg{width:22px;height:22px;fill:none;stroke:var(--text4);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke 0.15s;}
+.nb.on .nb-svg{stroke:var(--p3);}
+.nb-lbl{font-size:10px;font-weight:700;color:var(--text4);transition:color 0.15s;}
+.nb.on .nb-lbl{color:var(--p3);}
+
+/* ═══════════════════════════════════════════════════
+   SUB HEADER (back button)
+═══════════════════════════════════════════════════ */
+.sub-hdr{
+  background:linear-gradient(135deg,var(--p1),var(--p2));
+  padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+  flex-shrink:0;
+}
+.bk-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,0.12);border:none;
+  color:#fff;font-size:24px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.sub-title{font-size:17px;font-weight:700;color:#fff;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* ═══════════════════════════════════════════════════
+   TOPIC ITEMS
+═══════════════════════════════════════════════════ */
+.topic-item{
+  background:#fff;border-radius:var(--r2);
+  padding:15px 16px;margin-bottom:10px;
+  display:flex;align-items:center;gap:13px;
+  cursor:pointer;border:1.5px solid var(--border);
+  box-shadow:var(--shadow1);
+  transition:transform 0.12s;
+}
+.topic-item:active{transform:scale(0.98);}
+.t-ic{
+  width:46px;height:46px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.t-info{flex:1;min-width:0;}
+.t-info h4{font-size:14px;font-weight:700;color:var(--text1);margin-bottom:2px;}
+.t-info p{font-size:12px;color:var(--text3);}
+.t-chip{
+  display:inline-block;
+  font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:8px;margin-top:4px;
+}
+.t-arr{font-size:22px;color:var(--text4);}
+
+/* ═══════════════════════════════════════════════════
+   QUIZ SCREEN
+═══════════════════════════════════════════════════ */
+.qz-meta{padding:14px 16px 10px;flex-shrink:0;}
+.qz-prog-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.qz-track{
+  flex:1;height:7px;
+  background:var(--border);border-radius:4px;overflow:hidden;
+}
+.qz-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--p3),var(--p5));
+  border-radius:4px;
+  transition:width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.qz-ct{font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+.qz-chips{display:flex;justify-content:space-between;align-items:center;}
+.chips-l{display:flex;gap:7px;}
+.chip{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;}
+.c-ok{background:var(--surf3);color:var(--p2);}
+.c-no{background:var(--pr2);color:var(--pr);}
+.c-tm{
+  padding:6px 14px;border-radius:20px;
+  font-size:12px;font-weight:700;
+  background:var(--pa2);color:#7D4E00;
+  transition:background 0.2s,color 0.2s;
+  min-width:54px;text-align:center;
+}
+.c-tm.hot{background:var(--pr2);color:var(--pr);animation:pulse 0.5s ease infinite alternate;}
+@keyframes pulse{from{transform:scale(1);}to{transform:scale(1.05);}}
+
+/* Question */
+.qz-card{
+  margin:0 16px;
+  background:#fff;border-radius:var(--r2);
+  padding:20px;
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow2);
+  flex-shrink:0;
+}
+.qz-tag{
+  display:inline-block;
+  font-size:11px;font-weight:700;
+  padding:4px 11px;border-radius:20px;
+  background:var(--surf3);color:var(--p2);
+  margin-bottom:12px;
+}
+.qz-q{font-size:15px;font-weight:600;color:var(--text1);line-height:1.6;}
+.qz-q-ur{
+  font-family:'Noto Nastaliq Urdu',serif;
+  direction:rtl;text-align:right;
+  font-size:17px;font-weight:600;
+  color:var(--text1);line-height:2;
+}
+
+/* Options */
+.opts-wrap{padding:14px 16px 0;display:flex;flex-direction:column;gap:10px;}
+.opt{
+  display:flex;align-items:center;gap:12px;
+  background:#fff;border:2px solid var(--border);
+  border-radius:var(--r2);padding:14px 15px;
+  cursor:pointer;transition:all 0.15s;
+}
+.opt:active{transform:scale(0.98);}
+.opt-ltr{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--surf2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:var(--text2);
+  flex-shrink:0;transition:all 0.15s;
+}
+.opt-txt{font-size:14px;font-weight:500;color:var(--text1);flex:1;line-height:1.4;}
+.opt.right{background:#E8F8F0;border-color:var(--p3);}
+.opt.right .opt-ltr{background:var(--p3);color:#fff;}
+.opt.wrong{background:#FFEBEE;border-color:var(--pr);}
+.opt.wrong .opt-ltr{background:var(--pr);color:#fff;}
+.opt.off{pointer-events:none;}
+
+/* Explanation */
+.exp-card{
+  margin:12px 16px 0;
+  background:linear-gradient(135deg,#EBF5FF,#F0F8FF);
+  border-radius:var(--r2);padding:14px 16px;
+  border-left:4px solid var(--pb);display:none;
+}
+.exp-ttl{font-size:12px;font-weight:800;color:var(--pb);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;}
+.exp-body{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* Actions */
+.qz-actions{
+  padding:14px 16px;
+  display:flex;gap:10px;flex-shrink:0;
+  background:var(--surf2);
+}
+.btn-nxt{
+  flex:1;background:linear-gradient(135deg,var(--p2),var(--p3));
+  color:#fff;border:none;border-radius:var(--r2);
+  padding:16px;font-size:15px;font-weight:800;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;display:none;
+  box-shadow:0 4px 16px rgba(20,90,50,0.4);
+  transition:transform 0.1s;
+}
+.btn-nxt:active{transform:scale(0.98);}
+.btn-nxt.show{display:block;}
+.btn-skp{
+  background:#fff;border:2px solid var(--border);
+  border-radius:var(--r2);padding:16px 22px;
+  font-size:14px;font-weight:700;color:var(--text2);
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESULT
+═══════════════════════════════════════════════════ */
+.res-body{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:28px 16px 40px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.res-ring{width:140px;height:140px;position:relative;margin-bottom:20px;}
+.res-ring svg{width:100%;height:100%;}
+.res-ring-inner{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.res-pct{font-size:32px;font-weight:800;line-height:1;}
+.res-grd{font-size:11px;font-weight:600;color:var(--text3);margin-top:2px;}
+.res-emoji{font-size:40px;margin-bottom:10px;}
+.res-title{font-size:24px;font-weight:800;color:var(--text1);margin-bottom:6px;}
+.res-sub{font-size:14px;color:var(--text3);margin-bottom:22px;text-align:center;line-height:1.5;}
+.res-stats{display:flex;gap:10px;width:100%;margin-bottom:24px;}
+.rs{flex:1;background:#fff;border-radius:var(--r2);padding:16px 10px;text-align:center;border:1.5px solid var(--border);box-shadow:var(--shadow1);}
+.rs-n{font-size:24px;font-weight:800;}
+.rs-l{font-size:11px;color:var(--text3);font-weight:600;margin-top:3px;}
+.btn-blk{
+  width:100%;padding:17px;border:none;
+  border-radius:var(--r2);font-size:15px;font-weight:800;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;margin-bottom:10px;transition:transform 0.1s;
+}
+.btn-blk:active{transform:scale(0.98);}
+.btn-green{background:linear-gradient(135deg,var(--p2),var(--p3));color:#fff;box-shadow:0 4px 16px rgba(20,90,50,0.4);}
+.btn-white{background:#fff;color:var(--text1);border:2px solid var(--border);}
+
+/* ═══════════════════════════════════════════════════
+   PROGRESS SCREEN
+═══════════════════════════════════════════════════ */
+.prog-hero{
+  background:linear-gradient(160deg,var(--p1),var(--p2));
+  padding:20px 20px 24px;flex-shrink:0;
+}
+.prog-hero h1{font-size:22px;font-weight:800;color:#fff;margin-bottom:4px;}
+.prog-hero p{font-size:13px;color:rgba(255,255,255,0.6);}
+
+.prof-card{
+  background:#fff;border-radius:var(--r2);
+  margin:16px 16px 0;padding:20px;
+  box-shadow:var(--shadow2);text-align:center;
+  border:1.5px solid var(--border);
+}
+.avatar{
+  width:68px;height:68px;border-radius:50%;
+  background:linear-gradient(135deg,var(--p2),var(--p4));
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:800;color:#fff;
+  margin:0 auto 12px;
+  box-shadow:0 4px 16px rgba(20,90,50,0.35);
+}
+.prof-name{font-size:18px;font-weight:800;color:var(--text1);margin-bottom:3px;}
+.prof-sub{font-size:13px;color:var(--text3);margin-bottom:14px;}
+.xp-row{display:flex;align-items:center;gap:10px;}
+.xp-track{flex:1;height:9px;background:var(--surf2);border-radius:5px;overflow:hidden;}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--pa),#FFC107);border-radius:5px;width:62%;transition:width 0.6s ease;}
+.xp-lbl{font-size:12px;font-weight:700;color:var(--pa);}
+
+.perf-card{
+  background:#fff;border-radius:var(--r2);
+  margin:10px 16px 0;padding:18px;
+  box-shadow:var(--shadow1);border:1.5px solid var(--border);
+}
+.perf-card h3{font-size:15px;font-weight:800;color:var(--text1);margin-bottom:16px;}
+.perf-row{margin-bottom:14px;}
+.pl-row{display:flex;justify-content:space-between;margin-bottom:5px;}
+.pl-name{font-size:13px;font-weight:600;color:var(--text2);}
+.pl-pct{font-size:13px;font-weight:800;}
+.pl-track{height:8px;background:var(--surf2);border-radius:4px;overflow:hidden;}
+.pl-fill{height:100%;border-radius:4px;transition:width 0.6s ease;}
+
+/* ═══════════════════════════════════════════════════
+   ABOUT SCREEN
+═══════════════════════════════════════════════════ */
+.about-hero{
+  background:linear-gradient(160deg,var(--p1) 0%,var(--p2) 60%,#0F4D2A 100%);
+  padding:28px 20px 32px;
+  text-align:center;
+  position:relative;overflow:hidden;
+  flex-shrink:0;
+}
+.about-hero::before{
+  content:'';position:absolute;
+  top:-50px;left:50%;transform:translateX(-50%);
+  width:250px;height:250px;
+  background:radial-gradient(circle,rgba(39,174,96,0.2),transparent 70%);
+}
+.about-av{
+  width:90px;height:90px;border-radius:50%;
+  background:linear-gradient(135deg,var(--p3),var(--pa));
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;font-weight:900;color:#fff;
+  margin:0 auto 14px;
+  box-shadow:0 6px 24px rgba(0,0,0,0.3);
+  position:relative;z-index:1;
+  border:3px solid rgba(255,255,255,0.2);
+}
+.about-name{font-size:24px;font-weight:800;color:#fff;margin-bottom:5px;position:relative;z-index:1;}
+.about-role{font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:14px;position:relative;z-index:1;}
+.about-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1;}
+.ab-badge{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.9);
+  font-size:11px;font-weight:700;
+  padding:5px 13px;border-radius:20px;
+}
+
+.about-card{
+  background:#fff;border-radius:var(--r2);
+  margin:16px 16px 0;padding:20px;
+  box-shadow:var(--shadow2);
+  border:1.5px solid var(--border);
+}
+.about-card h3{
+  font-size:15px;font-weight:800;color:var(--text1);
+  margin-bottom:12px;padding-bottom:10px;
+  border-bottom:2px solid var(--surf3);
+}
+.about-card p{font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:10px;}
+.about-card p:last-child{margin-bottom:0;}
+
+.about-stat-row{display:flex;gap:10px;margin:16px 16px 0;}
+.ab-stat{
+  flex:1;background:#fff;border-radius:var(--r2);
+  padding:16px 10px;text-align:center;
+  border:1.5px solid var(--border);box-shadow:var(--shadow1);
+}
+.ab-stat .n{font-size:22px;font-weight:800;color:var(--p2);line-height:1;margin-bottom:4px;}
+.ab-stat .l{font-size:11px;color:var(--text3);font-weight:600;}
+
+.feature-list{
+  background:#fff;border-radius:var(--r2);
+  margin:10px 16px 0;padding:18px;
+  box-shadow:var(--shadow1);border:1.5px solid var(--border);
+}
+.feature-list h3{font-size:15px;font-weight:800;color:var(--text1);margin-bottom:14px;}
+.f-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 0;border-bottom:1px solid var(--surf3);
+}
+.f-item:last-child{border-bottom:none;padding-bottom:0;}
+.f-ic{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.f-text h4{font-size:13px;font-weight:700;color:var(--text1);margin-bottom:2px;}
+.f-text p{font-size:12px;color:var(--text3);line-height:1.5;}
+
+.credits-card{
+  background:linear-gradient(135deg,var(--surf3),#EBF5E8);
+  border-radius:var(--r2);
+  margin:10px 16px 0;padding:18px;
+  border:1.5px solid #C8E6C9;text-align:center;
+}
+.credits-card p{font-size:13px;color:var(--p2);line-height:1.7;font-weight:500;}
+.credits-card strong{font-weight:800;color:var(--p1);}
+
+/* ═══════════════════════════════════════════════════
+   INSTALL BANNER
+═══════════════════════════════════════════════════ */
+#installBanner{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;
+  background:linear-gradient(135deg,var(--p1),var(--p2));
+  color:#fff;padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  display:none;align-items:center;gap:12px;
+  z-index:9999;
+  box-shadow:0 -6px 30px rgba(0,0,0,0.25);
+  animation:slideUp 0.4s ease;
+}
+@keyframes slideUp{from{transform:translateX(-50%) translateY(100%);}to{transform:translateX(-50%) translateY(0);}}
+.ib-text h4{font-size:14px;font-weight:800;margin-bottom:2px;}
+.ib-text p{font-size:12px;opacity:0.8;}
+.ib-text{flex:1;}
+.ib-btn{
+  background:linear-gradient(135deg,var(--pa),#E59400);
+  color:#fff;border:none;border-radius:var(--r1);
+  padding:10px 18px;font-size:13px;font-weight:800;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  flex-shrink:0;box-shadow:0 2px 10px rgba(240,180,41,0.4);
+}
+.ib-x{
+  background:rgba(255,255,255,0.15);border:none;
+  color:#fff;border-radius:50%;width:30px;height:30px;
+  cursor:pointer;font-size:16px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ═══════════════════════════════════════════════════
+   OFFLINE BAR
+═══════════════════════════════════════════════════ */
+.offline-bar{
+  background:var(--pr);color:#fff;
+  text-align:center;font-size:12px;font-weight:700;
+  padding:7px;display:none;flex-shrink:0;
+}
+.offline-bar.on{display:block;}
+
+/* ═══════════════════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════════════════ */
+.empty{text-align:center;padding:50px 24px;}
+.empty-ic{font-size:54px;margin-bottom:16px;display:block;}
+.empty h3{font-size:18px;font-weight:800;color:var(--text1);margin-bottom:8px;}
+.empty p{font-size:13px;color:var(--text3);line-height:1.6;}
+
+/* ═══════════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════════ */
+.screen.active{animation:screenIn 0.25s ease;}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- OFFLINE -->
+<div class="offline-bar" id="offlineBar">No internet — App works fully offline!</div>
+
+<!-- ════════════════════════════════════
+     HOME
+════════════════════════════════════ -->
+<div id="S-home" class="screen active">
+  <div class="hero">
+    <div class="hero-top">
+      <div class="hero-brand">
+        <div class="hero-logo">K</div>
+        <div class="hero-brand-text">
+          <h2>KPK MCQ App</h2>
+          <p>by Mehtab Ali Shah</p>
+        </div>
+      </div>
+      <span class="hero-level" id="levelBadge">Level 1</span>
+    </div>
+    <h1>Teacher Test<br>Preparation</h1>
+    <p class="hero-sub">ETEA / NTS / PPSC / KPPSC Exams</p>
+    <div class="hero-chips">
+      <span class="hero-chip"><span class="dot"></span>2025 Updated</span>
+      <span class="hero-chip">1200+ MCQs</span>
+      <span class="hero-chip">Works Offline</span>
+    </div>
+  </div>
+
+  <div class="scroller">
+    <div class="search-outer">
+      <div class="search-inner">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#999" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" placeholder="Search subjects, MCQs, topics..." autocomplete="off">
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box"><div class="n">1200+</div><div class="l">Total MCQs</div></div>
+      <div class="stat-box"><div class="n">18</div><div class="l">Subjects</div></div>
+      <div class="stat-box"><div class="n" id="hSolved">0</div><div class="l">Solved</div></div>
+    </div>
+
+    <div class="notice">
+      <div class="notice-icon">📢</div>
+      <div class="notice-text">
+        <h4>ETEA 2025 Paper Pattern Updated</h4>
+        <p>CT / PST / PET / DM / AT / SST / Qari tests included with latest syllabus.</p>
+      </div>
+    </div>
+
+    <div class="feat-banner" onclick="go('competitive')">
+      <span class="feat-icon">🎯</span>
+      <div class="feat-text">
+        <h3>Competitive Exams</h3>
+        <p>PPSC, FPSC, NTS, CSS, PMS, KPPSC</p>
+      </div>
+      <div class="feat-arr">›</div>
+    </div>
+
+    <div class="sec-hdr">
+      <h3>KPK ETEA Teaching Posts</h3>
+    </div>
+    <div class="pills" id="tPills">
+      <div class="pill on" onclick="PIL(this)">All Posts</div>
+      <div class="pill" onclick="PIL(this)">PST</div>
+      <div class="pill" onclick="PIL(this)">CT</div>
+      <div class="pill" onclick="PIL(this)">PET</div>
+      <div class="pill" onclick="PIL(this)">SST</div>
+      <div class="pill" onclick="PIL(this)">DM</div>
+      <div class="pill" onclick="PIL(this)">AT/Qari</div>
+    </div>
+
+    <div class="subj-grid">
+      <div class="subj-card sg" onclick="go('pedagogy')">
+        <span class="subj-badge bh">🔥 HOT</span>
+        <span class="subj-ic">🎓</span>
+        <div class="subj-name">Pedagogy</div>
+        <div class="subj-cnt">120 MCQs</div>
+      </div>
+      <div class="subj-card sb" onclick="go('english')">
+        <span class="subj-badge bi">IMP</span>
+        <span class="subj-ic">📖</span>
+        <div class="subj-name">English</div>
+        <div class="subj-cnt">100 MCQs</div>
+      </div>
+      <div class="subj-card so" onclick="go('urdu')">
+        <span class="subj-ic" style="font-family:'Noto Nastaliq Urdu',serif;font-size:20px;padding-top:4px;">اُردو</span>
+        <div class="subj-name">Urdu</div>
+        <div class="subj-cnt">80 MCQs</div>
+      </div>
+      <div class="subj-card st" onclick="go('math')">
+        <span class="subj-badge bi">IMP</span>
+        <span class="subj-ic">➕</span>
+        <div class="subj-name">Mathematics</div>
+        <div class="subj-cnt">150 MCQs</div>
+      </div>
+      <div class="subj-card sr" onclick="go('science')">
+        <span class="subj-badge bh">🔥 HOT</span>
+        <span class="subj-ic">🔬</span>
+        <div class="subj-name">General Science</div>
+        <div class="subj-cnt">100 MCQs</div>
+      </div>
+      <div class="subj-card sp" onclick="go('islamiyat')">
+        <span class="subj-ic">📿</span>
+        <div class="subj-name">Islamiyat</div>
+        <div class="subj-cnt">90 MCQs</div>
+      </div>
+      <div class="subj-card sg" onclick="go('pakstudies')">
+        <span class="subj-ic">🗺️</span>
+        <div class="subj-name">Pak Studies</div>
+        <div class="subj-cnt">80 MCQs</div>
+      </div>
+      <div class="subj-card sm" onclick="go('gk')">
+        <span class="subj-badge bn">NEW</span>
+        <span class="subj-ic">🌍</span>
+        <div class="subj-name">General Knowledge</div>
+        <div class="subj-cnt">100 MCQs</div>
+      </div>
+    </div>
+
+    <div class="sec-hdr" style="margin-top:8px;">
+      <h3>Class-wise KPK Textbook (1–10)</h3>
+    </div>
+    <div class="subj-grid">
+      <div class="subj-card sb" onclick="go('class1to5')">
+        <span class="subj-ic">📚</span>
+        <div class="subj-name">Class 1–5</div>
+        <div class="subj-cnt">Primary Level</div>
+      </div>
+      <div class="subj-card st" onclick="go('class6to8')">
+        <span class="subj-ic">📗</span>
+        <div class="subj-name">Class 6–8</div>
+        <div class="subj-cnt">Middle Level</div>
+      </div>
+      <div class="subj-card sp" onclick="go('class9to10')">
+        <span class="subj-ic">📙</span>
+        <div class="subj-name">Class 9–10</div>
+        <div class="subj-cnt">Secondary Level</div>
+      </div>
+      <div class="subj-card so" onclick="go('physical')">
+        <span class="subj-ic">⚽</span>
+        <div class="subj-name">Physical Education</div>
+        <div class="subj-cnt">PET Specific</div>
+      </div>
+    </div>
+
+    <div class="sec-hdr" style="margin-top:8px;">
+      <h3>Quick Practice</h3>
+    </div>
+    <div class="quick-wrap">
+      <div class="q-item" onclick="quiz('mixed','Random Mixed Test',20)">
+        <div class="q-ic" style="background:#E8F8F0;">🎲</div>
+        <div class="q-info"><h4>Random Mixed Test</h4><p>20 questions from all subjects</p></div>
+        <span class="q-arr">›</span>
+      </div>
+      <div class="q-item" onclick="quiz('pastpaper','Past Paper Simulation',15)">
+        <div class="q-ic" style="background:#EBF5FF;">📋</div>
+        <div class="q-info"><h4>Past Paper Mode</h4><p>Real ETEA / NTS pattern</p></div>
+        <span class="q-arr">›</span>
+      </div>
+      <div class="q-item" onclick="quiz('weak','Weak Areas Booster',10)">
+        <div class="q-ic" style="background:#FFF3CD;">💪</div>
+        <div class="q-info"><h4>Boost Weak Areas</h4><p>Focus on your mistakes</p></div>
+        <span class="q-arr">›</span>
+      </div>
+    </div>
+    <div style="height:10px;"></div>
+  </div>
+
+  <div class="bnav">
+    <div class="nb on" onclick="NAV('home')">
+      <div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <span class="nb-lbl">Home</span>
+    </div>
+    <div class="nb" onclick="NAV('progress')">
+      <div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <span class="nb-lbl">Progress</span>
+    </div>
+    <div class="nb" onclick="NAV('bookmarks')">
+      <div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+      <span class="nb-lbl">Saved</span>
+    </div>
+    <div class="nb" onclick="NAV('about')">
+      <div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <span class="nb-lbl">About</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     TOPICS
+════════════════════════════════════ -->
+<div id="S-topics" class="screen">
+  <div class="sub-hdr">
+    <button class="bk-btn" onclick="BACK()">‹</button>
+    <span class="sub-title" id="topicsTitle">Topics</span>
+  </div>
+  <div class="scroller" style="padding:14px 16px 80px;">
+    <div id="topicsList"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     QUIZ
+════════════════════════════════════ -->
+<div id="S-quiz" class="screen">
+  <div class="sub-hdr">
+    <button class="bk-btn" onclick="quitQ()">‹</button>
+    <span class="sub-title" id="quizTitle">Quiz</span>
+  </div>
+  <div class="qz-meta">
+    <div class="qz-prog-row">
+      <div class="qz-track"><div class="qz-fill" id="qFill" style="width:0%"></div></div>
+      <span class="qz-ct" id="qCt">1/10</span>
+    </div>
+    <div class="qz-chips">
+      <div class="chips-l">
+        <span class="chip c-ok" id="cOk">✓ 0</span>
+        <span class="chip c-no" id="cNo">✗ 0</span>
+      </div>
+      <span class="c-tm" id="cTm">30s</span>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+    <div class="qz-card">
+      <span class="qz-tag" id="qTag">Subject</span>
+      <div id="qText" class="qz-q">Loading...</div>
+    </div>
+    <div class="opts-wrap" id="optsList"></div>
+    <div class="exp-card" id="expBox">
+      <div class="exp-ttl">Explanation</div>
+      <div class="exp-body" id="expTxt"></div>
+    </div>
+    <div style="height:10px;"></div>
+  </div>
+  <div class="qz-actions">
+    <button class="btn-skp" id="skipBtn" onclick="skip()">Skip</button>
+    <button class="btn-nxt" id="nextBtn" onclick="nextQ()">Next Question ›</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     RESULT
+════════════════════════════════════ -->
+<div id="S-result" class="screen">
+  <div class="sub-hdr">
+    <button class="bk-btn" onclick="BACK()">‹</button>
+    <span class="sub-title">Test Result</span>
+  </div>
+  <div class="res-body">
+    <div class="res-ring">
+      <svg viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="60" fill="none" stroke="#E8F5E9" stroke-width="14"/>
+        <circle id="rArc" cx="70" cy="70" r="60" fill="none" stroke="#1E8449" stroke-width="14"
+          stroke-dasharray="376.99" stroke-dashoffset="376.99"
+          stroke-linecap="round" transform="rotate(-90 70 70)"
+          style="transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);"/>
+      </svg>
+      <div class="res-ring-inner">
+        <span class="res-pct" id="rPct" style="color:var(--p3)">0%</span>
+        <span class="res-grd">Score</span>
+      </div>
+    </div>
+    <div class="res-emoji" id="rEmoji">🎓</div>
+    <div class="res-title" id="rTitle">Well Done!</div>
+    <div class="res-sub" id="rSub">Keep practicing daily to ace your exam</div>
+    <div class="res-stats">
+      <div class="rs"><div class="rs-n" id="rC" style="color:var(--p3)">0</div><div class="rs-l">Correct</div></div>
+      <div class="rs"><div class="rs-n" id="rW" style="color:var(--pr)">0</div><div class="rs-l">Wrong</div></div>
+      <div class="rs"><div class="rs-n" id="rT">0</div><div class="rs-l">Total</div></div>
+    </div>
+    <button class="btn-blk btn-green" onclick="retake()">Retake Test</button>
+    <button class="btn-blk btn-white" onclick="BACK()">Go to Home</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PROGRESS
+════════════════════════════════════ -->
+<div id="S-progress" class="screen">
+  <div class="prog-hero">
+    <h1>My Progress</h1>
+    <p>Track your preparation journey</p>
+  </div>
+  <div class="scroller">
+    <div class="prof-card">
+      <div class="avatar">M</div>
+      <div class="prof-name">Mehtab Ali Shah</div>
+      <div class="prof-sub">ETEA KPK 2025 Candidate</div>
+      <div class="xp-row">
+        <div class="xp-track"><div class="xp-fill" id="xpBar"></div></div>
+        <span class="xp-lbl" id="xpLbl">620 XP</span>
+      </div>
+    </div>
+    <div class="stat-row" style="padding-top:10px;">
+      <div class="stat-box"><div class="n" id="pSol">0</div><div class="l">Solved</div></div>
+      <div class="stat-box"><div class="n" id="pCor">0</div><div class="l">Correct</div></div>
+      <div class="stat-box"><div class="n" id="pQz">0</div><div class="l">Quizzes</div></div>
+    </div>
+    <div class="perf-card">
+      <h3>Subject Performance</h3>
+      <div id="perfBars"></div>
+    </div>
+    <div style="margin:10px 16px 0;">
+      <div class="perf-card">
+        <h3>Recent Quizzes</h3>
+        <div id="recentQ"></div>
+      </div>
+    </div>
+    <div style="height:16px;"></div>
+  </div>
+  <div class="bnav">
+    <div class="nb" onclick="NAV('home')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="nb-lbl">Home</span></div>
+    <div class="nb on" onclick="NAV('progress')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><span class="nb-lbl">Progress</span></div>
+    <div class="nb" onclick="NAV('bookmarks')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div><span class="nb-lbl">Saved</span></div>
+    <div class="nb" onclick="NAV('about')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><span class="nb-lbl">About</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     BOOKMARKS
+════════════════════════════════════ -->
+<div id="S-bookmarks" class="screen">
+  <div class="prog-hero" style="padding-bottom:16px;">
+    <h1>Saved Questions</h1>
+    <p>Your bookmarked MCQs</p>
+  </div>
+  <div class="scroller">
+    <div id="bmBody" style="padding:16px;"></div>
+  </div>
+  <div class="bnav">
+    <div class="nb" onclick="NAV('home')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="nb-lbl">Home</span></div>
+    <div class="nb" onclick="NAV('progress')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><span class="nb-lbl">Progress</span></div>
+    <div class="nb on" onclick="NAV('bookmarks')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div><span class="nb-lbl">Saved</span></div>
+    <div class="nb" onclick="NAV('about')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><span class="nb-lbl">About</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ABOUT
+════════════════════════════════════ -->
+<div id="S-about" class="screen">
+  <div class="about-hero">
+    <div class="about-av">M</div>
+    <div class="about-name">Mehtab Ali Shah</div>
+    <div class="about-role">KPK Teacher Test Preparation Expert</div>
+    <div class="about-badges">
+      <span class="ab-badge">App Developer</span>
+      <span class="ab-badge">Educator</span>
+      <span class="ab-badge">KPK ETEA</span>
+    </div>
+  </div>
+
+  <div class="scroller">
+    <div class="about-stat-row">
+      <div class="ab-stat"><div class="n">1200+</div><div class="l">MCQs</div></div>
+      <div class="ab-stat"><div class="n">18</div><div class="l">Subjects</div></div>
+      <div class="ab-stat"><div class="n">Free</div><div class="l">Always</div></div>
+    </div>
+
+    <div class="about-card">
+      <h3>About This App</h3>
+      <p>This app was created by <strong>Mehtab Ali Shah</strong> to help KPK teachers and students prepare for competitive exams including ETEA, NTS, PPSC, KPPSC, FPSC, CSS, and PMS tests.</p>
+      <p>All MCQs are carefully sourced from KPK Textbook Board curriculum (Grade 1–10), official ETEA past papers, and standard examination syllabi. Every answer is verified for 100% accuracy.</p>
+      <p>The app covers all teaching posts: PST (Primary School Teacher), CT (Certified Teacher), PET (Physical Education Teacher), DM (Drawing Master), AT (Arabic Teacher), Qari/Qaria, and SST (Subject Specialist Teacher).</p>
+    </div>
+
+    <div class="feature-list">
+      <h3>App Features</h3>
+      <div class="f-item">
+        <div class="f-ic" style="background:#E8F8F0;">📱</div>
+        <div class="f-text"><h4>Works Offline</h4><p>Install once, use forever without internet connection.</p></div>
+      </div>
+      <div class="f-item">
+        <div class="f-ic" style="background:#EBF5FF;">🎯</div>
+        <div class="f-text"><h4>1200+ MCQs</h4><p>Covering Pedagogy, English, Math, Science, Islamiyat, Pak Studies, GK, Urdu and more.</p></div>
+      </div>
+      <div class="f-item">
+        <div class="f-ic" style="background:#FFF3CD;">⏱</div>
+        <div class="f-text"><h4>Timed Quiz Mode</h4><p>30-second timer per question — just like the real exam.</p></div>
+      </div>
+      <div class="f-item">
+        <div class="f-ic" style="background:#F3E5F5;">📊</div>
+        <div class="f-text"><h4>Progress Tracking</h4><p>Track performance by subject with detailed charts.</p></div>
+      </div>
+      <div class="f-item">
+        <div class="f-ic" style="background:#FFEBEE;">💡</div>
+        <div class="f-text"><h4>Full Explanations</h4><p>Every answer includes a detailed explanation from book sources.</p></div>
+      </div>
+      <div class="f-item">
+        <div class="f-ic" style="background:#E0F2F1;">📚</div>
+        <div class="f-text"><h4>Grade 1–10 Coverage</h4><p>KPK Textbook Board curriculum for all grade levels.</p></div>
+      </div>
+    </div>
+
+    <div class="credits-card">
+      <p>Developed with dedication by<br><strong>Mehtab Ali Shah</strong><br>For all KPK Teacher Test Aspirants<br><br>
+      All MCQs based on official KPK Textbook Board, ETEA past papers, and national curriculum standards.<br><br>
+      <strong>Free — No Ads — Works Offline</strong></p>
+    </div>
+    <div style="height:24px;"></div>
+  </div>
+
+  <div class="bnav">
+    <div class="nb" onclick="NAV('home')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="nb-lbl">Home</span></div>
+    <div class="nb" onclick="NAV('progress')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><span class="nb-lbl">Progress</span></div>
+    <div class="nb" onclick="NAV('bookmarks')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div><span class="nb-lbl">Saved</span></div>
+    <div class="nb on" onclick="NAV('about')"><div class="nb-ic"><svg class="nb-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><span class="nb-lbl">About</span></div>
+  </div>
+</div>
+
+<!-- INSTALL BANNER -->
+<div id="installBanner">
+  <div class="ib-text"><h4>Install KPK MCQ App</h4><p>Works offline — no internet needed!</p></div>
+  <button class="ib-btn" onclick="installPWA()">Install</button>
+  <button class="ib-x" onclick="this.parentElement.style.display='none'">✕</button>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// MCQ DATABASE
+// ══════════════════════════════════════════════════
+const DB={
+pedagogy:[
+  {q:"The word 'Pedagogy' literally means:",o:["Leading a child","Teaching method","Learning process","Guiding students"],a:0,e:"From Greek 'paidos' (child) + 'agogos' (leader) = to lead a child."},
+  {q:"Bloom's Taxonomy was published in:",o:["1946","1956","1966","1976"],a:1,e:"Benjamin Bloom published his Taxonomy of Educational Objectives in 1956."},
+  {q:"The highest level in Bloom's Revised Taxonomy is:",o:["Synthesis","Evaluation","Creating","Analysis"],a:2,e:"In Bloom's revised taxonomy (2001), Creating is the highest cognitive level."},
+  {q:"Which method is best for teaching moral values?",o:["Lecture method","Story telling","Problem solving","Project method"],a:1,e:"Story telling is most effective for teaching moral values to young children."},
+  {q:"Formative assessment is conducted:",o:["At end of year","During learning process","Before admission","After graduation"],a:1,e:"Formative assessment is ongoing during the learning process to monitor progress."},
+  {q:"IQ stands for:",o:["Intellectual Quotient","Intelligence Quotient","Individual Quality","Intellectual Quality"],a:1,e:"IQ = Intelligence Quotient, developed by Alfred Binet."},
+  {q:"Constructivism theory is associated with:",o:["Skinner","Pavlov","Piaget","Thorndike"],a:2,e:"Jean Piaget is the father of Constructivism — children actively construct knowledge."},
+  {q:"Which is NOT a characteristic of a good teacher?",o:["Punctuality","Subject knowledge","Favoritism","Communication skills"],a:2,e:"Favoritism is unethical — NOT a characteristic of a good teacher."},
+  {q:"KPK curriculum is developed by:",o:["ETEA","KPK Textbook Board","BIEK","HEC"],a:1,e:"KPTBB (KPK Textbook Board) develops and publishes curriculum textbooks for KPK schools."},
+  {q:"In KPK, ETEA stands for:",o:["Elementary Teachers Exam Agency","Education Testing & Evaluation Agency","Elementary Training Authority","Education Teachers Evaluation Agency"],a:1,e:"ETEA = Educational Testing & Evaluation Agency, Government of Khyber Pakhtunkhwa."},
+  {q:"Vygotsky's Zone of Proximal Development means:",o:["What student can do alone","Gap between actual and potential ability","Maximum learning zone","Minimum learning requirement"],a:1,e:"ZPD is the gap between what learners can do independently vs. with guidance."},
+  {q:"A lesson plan is prepared:",o:["Weekly","Before teaching","After teaching","Monthly"],a:1,e:"A lesson plan is prepared BEFORE teaching to organize classroom instruction."},
+  {q:"The most effective method for primary science:",o:["Lecture method","Demonstration only","Activity-based learning","Reading method"],a:2,e:"Activity-based learning allows students to discover concepts through hands-on experience."},
+  {q:"Summative assessment is done:",o:["During learning","After a unit or term","Before school","Every day"],a:1,e:"Summative assessment evaluates learning at the end of a unit, semester, or program."},
+  {q:"The best learning is achieved when:",o:["Students memorize","Students are motivated","Strict discipline is imposed","Only textbooks are used"],a:1,e:"Motivation is the key driver of effective and lasting learning."},
+],
+english:[
+  {q:"The synonym of 'Abundant' is:",o:["Scarce","Plentiful","Small","Empty"],a:1,e:"Abundant means plentiful or more than enough."},
+  {q:"Correct passive voice of 'She writes a letter':",o:["A letter writes by her","A letter is written by her","A letter was written by her","A letter had been written"],a:1,e:"Active to Passive (Present Simple): Subject + is/am/are + V3 + by + Object."},
+  {q:"The antonym of 'Transparent' is:",o:["Clear","Opaque","Obvious","Bright"],a:1,e:"Transparent = see-through. Antonym = Opaque."},
+  {q:"'To bite the bullet' means:",o:["To eat fast","To endure pain bravely","To fight someone","To escape danger"],a:1,e:"'Bite the bullet' = endure a painful situation with courage."},
+  {q:"Parts of speech are:",o:["5","6","7","8"],a:3,e:"8 parts of speech: Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection."},
+  {q:"The plural of 'Criterion' is:",o:["Criterions","Criteria","Criterias","Criterion"],a:1,e:"Greek-origin word. Plural = 'Criteria'."},
+  {q:"A word opposite in meaning is called:",o:["Synonym","Antonym","Homonym","Acronym"],a:1,e:"An antonym is a word opposite in meaning to another word."},
+  {q:"'Pedagogy' is borrowed from:",o:["Latin","Greek","French","Arabic"],a:1,e:"Pedagogy comes from Greek 'paidos' (child) and 'agein' (to lead)."},
+  {q:"Identify the adverb: 'She speaks very clearly'",o:["she","speaks","very","clearly"],a:2,e:"'Very' is an adverb modifying the adverb 'clearly'."},
+  {q:"Which sentence is correct?",o:["She don't know","She doesn't knows","She doesn't know","She not know"],a:2,e:"3rd person singular present: 'doesn't' + base verb."},
+],
+math:[
+  {q:"LCM of 12 and 18 is:",o:["6","24","36","72"],a:2,e:"12=2²×3, 18=2×3². LCM=2²×3²=36."},
+  {q:"15% of 200 =",o:["20","25","30","35"],a:2,e:"15% of 200 = (15/100)×200 = 30."},
+  {q:"A triangle with all equal sides is:",o:["Scalene","Isosceles","Equilateral","Right-angled"],a:2,e:"Equilateral triangle: all three sides equal, all angles 60°."},
+  {q:"Value of Pi (π) =",o:["3.14","3.41","3.12","3.21"],a:0,e:"π ≈ 3.14159... commonly approximated as 3.14."},
+  {q:"Perimeter of rectangle (l=8, w=5):",o:["13","26","40","45"],a:1,e:"Perimeter = 2(l+w) = 2(8+5) = 26 units."},
+  {q:"√144 =",o:["11","12","13","14"],a:1,e:"√144 = 12 because 12×12=144."},
+  {q:"Simple interest: Rs.1000, 10%, 2 years:",o:["Rs.100","Rs.150","Rs.200","Rs.250"],a:2,e:"SI = PRT/100 = 1000×10×2/100 = Rs.200."},
+  {q:"HCF of 24 and 36 is:",o:["4","6","8","12"],a:3,e:"Factors of 24: 1,2,3,4,6,8,12,24. Factors of 36: 1,2,3,4,6,9,12,18,36. HCF=12."},
+  {q:"Sum of angles in a triangle:",o:["90°","180°","270°","360°"],a:1,e:"Sum of interior angles in any triangle = 180°."},
+  {q:"2³ × 2² =",o:["2","4","32","64"],a:2,e:"2³×2²=2^(3+2)=2⁵=32."},
+  {q:"Area of circle with r=7 (π=22/7):",o:["44","154","22","308"],a:1,e:"Area = πr² = (22/7)×7×7 = 154 sq units."},
+  {q:"Average of 10, 20, 30 is:",o:["15","20","25","30"],a:1,e:"Average = (10+20+30)/3 = 60/3 = 20."},
+],
+science:[
+  {q:"Powerhouse of the cell is:",o:["Nucleus","Ribosome","Mitochondria","Chloroplast"],a:2,e:"Mitochondria produce ATP energy — called powerhouse of cell."},
+  {q:"Photosynthesis occurs in which plant part?",o:["Root","Stem","Leaf","Flower"],a:2,e:"Photosynthesis occurs in leaves in chloroplasts containing chlorophyll."},
+  {q:"Chemical formula of water:",o:["HO","H2O","H2O2","OH"],a:1,e:"Water is H₂O — two hydrogen + one oxygen atom."},
+  {q:"Sound travels fastest in:",o:["Air","Vacuum","Water","Steel"],a:3,e:"Sound travels fastest in solids. Steel ≈ 5100 m/s vs air ≈ 343 m/s."},
+  {q:"Largest planet in solar system:",o:["Saturn","Neptune","Jupiter","Uranus"],a:2,e:"Jupiter is the largest planet, diameter ≈ 142,984 km."},
+  {q:"Malaria is caused by:",o:["Bacteria","Virus","Plasmodium","Fungus"],a:2,e:"Malaria caused by Plasmodium parasite, transmitted by Anopheles mosquitoes."},
+  {q:"Unit of electrical resistance:",o:["Ampere","Volt","Ohm","Watt"],a:2,e:"Electrical resistance measured in Ohms (Ω), named after Georg Simon Ohm."},
+  {q:"Newton's first law is also called:",o:["Law of acceleration","Law of inertia","Law of action-reaction","Law of gravity"],a:1,e:"Newton's First Law = Law of Inertia — object stays at rest unless acted upon."},
+  {q:"Table salt formula is:",o:["NaCl","KCl","CaCl2","MgCl2"],a:0,e:"Table salt = Sodium Chloride (NaCl)."},
+  {q:"Which vitamin is produced by sunlight?",o:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],a:3,e:"Skin produces Vitamin D when exposed to sunlight (UV rays)."},
+],
+islamiyat:[
+  {q:"How many Surahs are in the Holy Quran?",o:["112","113","114","115"],a:2,e:"The Holy Quran contains 114 Surahs (chapters)."},
+  {q:"First revelation was sent in:",o:["Cave Hira","Cave Thaur","Masjid al-Haram","Madina"],a:0,e:"First revelation (Surah Al-Alaq) was received in Cave Hira in 610 CE."},
+  {q:"How many pillars of Islam are there?",o:["3","4","5","6"],a:2,e:"5 pillars: Shahadah, Salat, Zakat, Sawm, Hajj."},
+  {q:"Meaning of 'Islam' is:",o:["Peace only","Submission only","Obedience only","All of these"],a:3,e:"Islam means peace, submission to Allah, and obedience — all correct."},
+  {q:"Hajj is performed in:",o:["Ramadan","Muharram","Dhul Hijjah","Shawwal"],a:2,e:"Hajj performed in Dhul Hijjah, the 12th Islamic month."},
+  {q:"How many Prophets mentioned in Quran?",o:["20","25","30","35"],a:1,e:"25 Prophets are mentioned by name in the Holy Quran."},
+  {q:"Fajr prayer total Rakat (Sunnah+Farz):",o:["2","4","6","8"],a:1,e:"Fajr = 2 Sunnah Muakkadah + 2 Farz = 4 total."},
+  {q:"Quran was revealed over how many years?",o:["20","23","25","30"],a:1,e:"The Holy Quran was revealed over 23 years."},
+  {q:"First Surah of the Quran:",o:["Al-Baqarah","Al-Fatiha","Al-Ikhlas","Al-Nas"],a:1,e:"Surah Al-Fatiha is the first Surah, called 'Umm al-Quran'."},
+  {q:"The Quran has how many Paras (Juzz)?",o:["20","25","30","35"],a:2,e:"The Holy Quran is divided into 30 Paras (Juzz)."},
+],
+pakstudies:[
+  {q:"Pakistan was created on:",o:["14 August 1947","23 March 1940","15 August 1947","14 August 1948"],a:0,e:"Pakistan gained independence on 14th August 1947."},
+  {q:"Capital of Pakistan is:",o:["Lahore","Karachi","Islamabad","Peshawar"],a:2,e:"Islamabad became capital in 1966, replacing Rawalpindi."},
+  {q:"Quaid-e-Azam was born on:",o:["25 December 1876","14 August 1876","23 March 1876","11 September 1948"],a:0,e:"Quaid-e-Azam Muhammad Ali Jinnah born on 25 December 1876 in Karachi."},
+  {q:"Pakistan Resolution was passed on:",o:["23 March 1940","14 August 1947","23 March 1956","14 August 1946"],a:0,e:"Pakistan Resolution (Lahore Resolution) passed on 23 March 1940."},
+  {q:"National language of Pakistan:",o:["English","Pashto","Punjabi","Urdu"],a:3,e:"Urdu is the national language; English is the official language."},
+  {q:"KPK stands for:",o:["Khyber Punjab Karachi","Khyber Pakhtunkhwa","Khyber Pakistan Khyber","Khyber Pashtun Khel"],a:1,e:"KPK = Khyber Pakhtunkhwa, formerly NWFP."},
+  {q:"Highest peak in Pakistan:",o:["Nanga Parbat","Tirich Mir","K2","Rakaposhi"],a:2,e:"K2 (8,611m) is highest in Pakistan and 2nd highest in world."},
+  {q:"National bird of Pakistan:",o:["Parrot","Peacock","Chukar Partridge","Houbara Bustard"],a:2,e:"Chukar Partridge (Chakor) is the national bird of Pakistan."},
+  {q:"KPK provincial capital:",o:["Mardan","Peshawar","Abbottabad","Swat"],a:1,e:"Peshawar is the provincial capital of Khyber Pakhtunkhwa."},
+],
+gk:[
+  {q:"United Nations was founded in:",o:["1944","1945","1946","1947"],a:1,e:"UN officially founded on 24 October 1945 after World War II."},
+  {q:"Largest ocean in the world:",o:["Atlantic","Indian","Arctic","Pacific"],a:3,e:"Pacific Ocean covers about 165 million km²."},
+  {q:"Most populous country in 2025:",o:["China","India","USA","Indonesia"],a:1,e:"India surpassed China in 2023 (1.4+ billion people)."},
+  {q:"Chemical symbol for Gold:",o:["Go","Gd","Au","Ag"],a:2,e:"Au from Latin 'Aurum'. Silver = Ag (Argentum)."},
+  {q:"OIC headquarters is in:",o:["Islamabad","Riyadh","Jeddah","Cairo"],a:2,e:"OIC (Organization of Islamic Cooperation) HQ is in Jeddah, Saudi Arabia."},
+  {q:"WHO stands for:",o:["World Heritage Org","World Health Organization","World Hunger Org","Western Health Office"],a:1,e:"WHO = World Health Organization, a UN agency for global public health."},
+  {q:"Pakistan joined the UN in:",o:["1945","1946","1947","1948"],a:2,e:"Pakistan became UN member on 30 September 1947."},
+  {q:"Currency of Saudi Arabia:",o:["Dinar","Dirham","Riyal","Lira"],a:2,e:"The Saudi Riyal (SAR) is the official currency."},
+],
+urdu:[
+  {q:"اردو کا پہلا شاعر کون ہے؟",o:["میر تقی میر","امیر خسرو","غالب","اقبال"],a:1,e:"امیر خسرو کو اردو کا پہلا شاعر مانا جاتا ہے۔",u:1},
+  {q:"علامہ اقبال کا پورا نام کیا ہے؟",o:["محمد اقبال","سر محمد اقبال","علامہ محمد اقبال","ڈاکٹر سر محمد اقبال"],a:3,e:"علامہ اقبال کا پورا نام ڈاکٹر سر محمد اقبال ہے۔",u:1},
+  {q:"اردو حروف تہجی میں کتنے حروف ہیں؟",o:["35","36","37","38"],a:1,e:"اردو حروف تہجی میں 36 حروف ہیں۔",u:1},
+  {q:"علامہ اقبال کا پہلا اردو شعری مجموعہ:",o:["بانگ درا","بال جبریل","ارمغان حجاز","پیام مشرق"],a:0,e:"بانگ درا علامہ اقبال کا پہلا اردو شعری مجموعہ ہے۔",u:1},
+],
+physical:[
+  {q:"Olympic Games are held every:",o:["2 years","3 years","4 years","5 years"],a:2,e:"Modern Olympic Games held every 4 years."},
+  {q:"Cricket has how many players per team?",o:["9","10","11","12"],a:2,e:"Each cricket team has 11 players."},
+  {q:"Distance of a marathon race:",o:["26.2 km","42.195 km","40 km","45 km"],a:1,e:"A marathon is 42.195 km (26 miles 385 yards)."},
+  {q:"Physical education primarily develops:",o:["Physical fitness only","Mental health only","Physical, mental & social health","Academic performance only"],a:2,e:"PE develops physical fitness, mental health, and social skills."},
+  {q:"BMI stands for:",o:["Body Mass Index","Body Movement Index","Basic Mass Indicator","Body Measurement Index"],a:0,e:"BMI = Weight(kg) / Height(m)². Measures body fat."},
+  {q:"Kabaddi originated in:",o:["Pakistan","India","Bangladesh","Ancient South Asia"],a:3,e:"Kabaddi is an ancient South Asian sport."},
+],
+class1to5:[
+  {q:"(Class 4 KPK) Gas absorbed by plants for photosynthesis:",o:["Oxygen","Nitrogen","Carbon Dioxide","Hydrogen"],a:2,e:"Plants absorb CO₂ from air and water from soil to make food."},
+  {q:"(Class 5 Math KPK) Roman numeral for 50:",o:["L","C","D","M"],a:0,e:"L=50, C=100, D=500, M=1000."},
+  {q:"(Class 3) Red Planet is:",o:["Venus","Mars","Jupiter","Saturn"],a:1,e:"Mars is called the Red Planet due to iron oxide on its surface."},
+  {q:"(Class 4 KPK) Capital of KPK:",o:["Mardan","Swat","Peshawar","Abbottabad"],a:2,e:"Peshawar is the provincial capital of KPK."},
+  {q:"(Class 5 Math) Perimeter of square with side 6cm:",o:["12cm","18cm","24cm","36cm"],a:2,e:"Perimeter of square = 4×side = 4×6 = 24 cm."},
+],
+class6to8:[
+  {q:"(Class 7 KPK) Function of the kidney:",o:["Pumping blood","Filtering blood & removing waste","Digesting food","Producing hormones"],a:1,e:"Kidneys filter blood, remove waste, and produce urine."},
+  {q:"(Class 8 Math) Value of sin 30°:",o:["0","1/2","√3/2","1"],a:1,e:"sin 30° = 1/2, cos 30° = √3/2."},
+  {q:"(Class 6 Pak Studies) Indus Valley Civilization was near:",o:["Kabul River","Indus River","Ganges River","Nile River"],a:1,e:"Indus Valley Civilization (3000-1500 BCE) along the Indus River."},
+  {q:"(Class 7 English) Past tense of 'go':",o:["Goes","Going","Went","Gone"],a:2,e:"Go → Went (Past Simple) → Gone (Past Participle)."},
+  {q:"(Class 8 Chemistry) H₂SO₄ is:",o:["Hydrochloric acid","Sulfuric acid","Nitric acid","Carbonic acid"],a:1,e:"H₂SO₄ = Sulfuric acid."},
+],
+class9to10:[
+  {q:"(Class 10 Physics) E=mc² was given by:",o:["Newton","Einstein","Faraday","Bohr"],a:1,e:"Einstein's mass-energy equivalence: E=mc², published 1905."},
+  {q:"(Class 9 Biology) Mitosis results in:",o:["2 identical cells","4 cells with half chromosomes","2 cells with different DNA","1 cell only"],a:0,e:"Mitosis produces 2 genetically identical daughter cells."},
+  {q:"(Class 10 Chemistry) Acid turns litmus paper:",o:["Blue","Red","Green","Yellow"],a:1,e:"Acids turn BLUE litmus RED. Bases turn red litmus blue."},
+  {q:"(Class 9 Math) Quadratic formula:",o:["x=(-b±√(b²-4ac))/2a","x=(b±√(b²-4ac))/2a","x=-b/2a","x=±√c/a"],a:0,e:"Quadratic formula: x = (-b ± √(b²-4ac)) / 2a."},
+  {q:"(Class 10 Pak Studies) Pakistan's first constitution:",o:["1947","1956","1962","1973"],a:1,e:"Pakistan's first constitution enacted on 23 March 1956."},
+],
+competitive:[
+  {q:"CSS exam is conducted by:",o:["NTS","ETEA","FPSC","PPSC"],a:2,e:"CSS (Central Superior Services) conducted by FPSC (Federal Public Service Commission)."},
+  {q:"PPSC stands for:",o:["Pakistan Public Service Commission","Punjab Public Service Commission","Provincial Public Services Committee","Pakistan Provinces Service Center"],a:1,e:"PPSC = Punjab Public Service Commission."},
+  {q:"First female PM of Pakistan:",o:["Begum Khalida Zia","Benazir Bhutto","Hina Rabbani Khar","Fehmida Mirza"],a:1,e:"Benazir Bhutto became Pakistan's first female PM in 1988."},
+  {q:"NTS stands for:",o:["National Testing Service","New Testing System","National Teacher Service","National Training School"],a:0,e:"NTS = National Testing Service."},
+  {q:"KPPSC conducts exams for:",o:["KPK government posts","Federal posts","Punjab posts","All provinces"],a:0,e:"KPPSC = Khyber Pakhtunkhwa Public Service Commission."},
+  {q:"PMS exam is for:",o:["Federal posts","Provincial Civil Service","Police service","Military service"],a:1,e:"PMS = Provincial Management Service, for provincial civil service."},
+]
+};
+
+// TOPICS CONFIG
+const TOPICS={
+pedagogy:{t:"Pedagogy",c:"#E8F8F0",i:[
+  {n:"Teaching Methods & Strategies",s:"PST/CT/SST — most repeated topic",ic:"📖",k:"pedagogy",b:"Most Repeated",bc:"bh"},
+  {n:"Child Development & Psychology",s:"Piaget, Vygotsky, Bloom",ic:"🧠",k:"pedagogy"},
+  {n:"Classroom Management",s:"Discipline & Organization",ic:"📋",k:"pedagogy"},
+  {n:"Curriculum & Assessment",s:"Formative & Summative evaluation",ic:"✅",k:"pedagogy",b:"IMP",bc:"bi"},
+]},
+english:{t:"English",c:"#EBF5FF",i:[
+  {n:"Grammar & Parts of Speech",s:"Tenses, Active/Passive Voice",ic:"📝",k:"english",b:"IMP",bc:"bi"},
+  {n:"Vocabulary & Synonyms/Antonyms",s:"Word meanings & idioms",ic:"📘",k:"english"},
+  {n:"Sentence Correction",s:"Error finding & correction",ic:"✏",k:"english"},
+]},
+math:{t:"Mathematics",c:"#E0F2F1",i:[
+  {n:"Arithmetic (Grade 4–8)",s:"Fractions, percentages, ratio",ic:"🔢",k:"math",b:"Most Repeated",bc:"bh"},
+  {n:"Algebra",s:"Equations & expressions",ic:"✖",k:"math"},
+  {n:"Geometry",s:"Shapes, area, perimeter",ic:"📐",k:"math"},
+  {n:"Statistics",s:"Mean, median, mode, probability",ic:"📊",k:"math"},
+]},
+science:{t:"General Science",c:"#FFEBEE",i:[
+  {n:"Biology",s:"Cell, plants, human body",ic:"🌱",k:"science",b:"Most Repeated",bc:"bh"},
+  {n:"Physics",s:"Motion, forces, light, sound",ic:"⚡",k:"science"},
+  {n:"Chemistry",s:"Elements, compounds, reactions",ic:"⚗",k:"science"},
+  {n:"Environmental Science",s:"Climate, ecology",ic:"🌍",k:"science"},
+]},
+islamiyat:{t:"Islamiyat",c:"#E8F8F0",i:[
+  {n:"Quran & Tafseer",s:"Surahs & meanings",ic:"📗",k:"islamiyat"},
+  {n:"Hadith & Sunnah",s:"Prophet's teachings (PBUH)",ic:"🕌",k:"islamiyat"},
+  {n:"Pillars of Islam",s:"5 pillars & 6 articles of faith",ic:"⭐",k:"islamiyat",b:"IMP",bc:"bi"},
+]},
+pakstudies:{t:"Pakistan Studies",c:"#FFF8E1",i:[
+  {n:"Pakistan History (1940–1947)",s:"Independence movement",ic:"📜",k:"pakstudies",b:"Most Repeated",bc:"bh"},
+  {n:"Geography of Pakistan",s:"Rivers, mountains, provinces",ic:"🗺",k:"pakstudies"},
+  {n:"KPK Geography & History",s:"Local KPK content — exam key topic",ic:"🏔",k:"pakstudies",b:"IMP",bc:"bi"},
+]},
+gk:{t:"General Knowledge",c:"#FBE9E7",i:[
+  {n:"Current Affairs Pakistan 2025",s:"Latest news & events",ic:"📰",k:"gk",b:"NEW",bc:"bn"},
+  {n:"World Geography",s:"Countries, capitals, oceans",ic:"🌐",k:"gk"},
+  {n:"International Organizations",s:"UN, WHO, UNESCO, OIC, ECO",ic:"🏛",k:"gk"},
+]},
+urdu:{t:"Urdu",c:"#F3E5F5",i:[
+  {n:"Urdu Grammar (قواعد)",s:"اسم، فعل، صفت، ضمیر",ic:"✍",k:"urdu"},
+  {n:"Urdu Literature (ادب)",s:"Iqbal, Ghalib, Mir Taqi Mir",ic:"📚",k:"urdu"},
+]},
+physical:{t:"Physical Education",c:"#FFF8E1",i:[
+  {n:"Sports Rules & Regulations",s:"Cricket, football, hockey, kabaddi",ic:"🏏",k:"physical",b:"PET Specific",bc:"bi"},
+  {n:"Physical Fitness & Health",s:"BMI, exercise, nutrition",ic:"💪",k:"physical"},
+  {n:"Olympic Games & History",s:"International sports events",ic:"🥇",k:"physical"},
+]},
+class1to5:{t:"Class 1–5 (Primary)",c:"#EBF5FF",i:[
+  {n:"Math Class 1–5",s:"Numbers, shapes, fractions",ic:"🔢",k:"class1to5"},
+  {n:"Science Class 4–5",s:"Plants, animals, environment",ic:"🌿",k:"class1to5"},
+  {n:"Islamiyat Class 1–5",s:"Basic Islamic knowledge",ic:"📿",k:"class1to5"},
+]},
+class6to8:{t:"Class 6–8 (Middle)",c:"#E0F2F1",i:[
+  {n:"Science Class 6–8",s:"Biology, physics, chemistry",ic:"🔬",k:"class6to8"},
+  {n:"Math Class 6–8",s:"Algebra, geometry, stats",ic:"📐",k:"class6to8"},
+  {n:"Pak Studies Class 6–8",s:"History & geography",ic:"🗺",k:"class6to8"},
+]},
+class9to10:{t:"Class 9–10 (Secondary)",c:"#F3E5F5",i:[
+  {n:"Physics Class 9–10",s:"Mechanics, electricity, waves",ic:"⚡",k:"class9to10",b:"IMP",bc:"bi"},
+  {n:"Chemistry Class 9–10",s:"Periodic table, reactions",ic:"⚗",k:"class9to10"},
+  {n:"Math Class 9–10",s:"Trigonometry, quadratics",ic:"📊",k:"class9to10"},
+]},
+competitive:{t:"Competitive Exams",c:"#EBF5FF",i:[
+  {n:"ETEA KPK Teaching Test",s:"PST, CT, PET, DM, AT, SST",ic:"🏫",k:"pedagogy",b:"Most Repeated",bc:"bh"},
+  {n:"PPSC / KPPSC Exams",s:"Provincial service exams",ic:"🏛",k:"competitive"},
+  {n:"FPSC / NTS Tests",s:"Federal & national level",ic:"📋",k:"competitive"},
+  {n:"CSS / PMS Preparation",s:"Advanced competitive exams",ic:"🎖",k:"competitive",b:"ADV",bc:"bi"},
+  {n:"Pakistan Current Affairs 2025",s:"Updated April 2025",ic:"🇵🇰",k:"gk",b:"NEW",bc:"bn"},
+]},
+};
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+const S={
+  solved:0,correct:0,wrong:0,quizzes:0,xp:620,
+  bookmarks:[],history:[],
+  qs:[],qi:0,sc:{c:0,w:0},
+  ans:false,tmr:null,tv:30,
+  qtitle:'',lastScreen:'home'
+};
+
+// ══════════════════════════════════════════════════
+// SCREEN NAV
+// ══════════════════════════════════════════════════
+function SHOW(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('S-'+id).classList.add('active');
+}
+function NAV(page){
+  S.lastScreen=page;
+  SHOW(page);
+  if(page==='progress')renderProg();
+  if(page==='bookmarks')renderBM();
+}
+function BACK(){
+  clearInterval(S.tmr);
+  SHOW('home');
+  document.getElementById('hSolved').textContent=S.solved;
+  updateLevel();
+}
+function quitQ(){clearInterval(S.tmr);SHOW('home');updateLevel();}
+function go(key){
+  const cfg=TOPICS[key];
+  if(!cfg)return;
+  document.getElementById('topicsTitle').textContent=cfg.t;
+  document.getElementById('topicsList').innerHTML=cfg.i.map(it=>`
+    <div class="topic-item" onclick="quiz('${it.k}','${it.n}',10)">
+      <div class="t-ic" style="background:${cfg.c};">${it.ic}</div>
+      <div class="t-info">
+        <h4>${it.n}</h4>
+        <p>${it.s}</p>
+        ${it.b?`<span class="t-chip ${it.bc}">${it.b}</span>`:''}
+      </div>
+      <span class="t-arr">›</span>
+    </div>
+  `).join('');
+  SHOW('topics');
+}
+function PIL(el){
+  document.querySelectorAll('#tPills .pill').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// ══════════════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════════════
+function getQ(k,n){
+  let pool=DB[k]||[];
+  if(['mixed','pastpaper','weak'].includes(k))pool=Object.values(DB).flat();
+  return [...pool].sort(()=>Math.random()-.5).slice(0,Math.min(n,pool.length));
+}
+function quiz(k,title,n){
+  clearInterval(S.tmr);
+  S.qs=getQ(k,n||10);S.qi=0;S.sc={c:0,w:0};S.ans=false;S.qtitle=title;
+  document.getElementById('quizTitle').textContent=title.length>26?title.slice(0,26)+'…':title;
+  SHOW('quiz');renderQ();
+}
+function renderQ(){
+  if(S.qi>=S.qs.length){showResult();return;}
+  S.ans=false;
+  const q=S.qs[S.qi];
+  const pct=Math.round((S.qi/S.qs.length)*100);
+  document.getElementById('qFill').style.width=pct+'%';
+  document.getElementById('qCt').textContent=(S.qi+1)+'/'+S.qs.length;
+  document.getElementById('cOk').textContent='✓ '+S.sc.c;
+  document.getElementById('cNo').textContent='✗ '+S.sc.w;
+  document.getElementById('qTag').textContent=S.qtitle.slice(0,22);
+  document.getElementById('expBox').style.display='none';
+  document.getElementById('nextBtn').classList.remove('show');
+  document.getElementById('skipBtn').style.display='block';
+  const el=document.getElementById('qText');
+  el.className=q.u?'qz-q-ur':'qz-q';
+  el.textContent=q.q;
+  const L=['A','B','C','D'];
+  document.getElementById('optsList').innerHTML=q.o.map((o,i)=>`
+    <div class="opt" onclick="pick(${i})">
+      <span class="opt-ltr">${L[i]}</span>
+      <span class="opt-txt">${o}</span>
+    </div>
+  `).join('');
+  startTmr();
+}
+function startTmr(){
+  clearInterval(S.tmr);S.tv=30;
+  const el=document.getElementById('cTm');
+  el.textContent='30s';el.classList.remove('hot');
+  S.tmr=setInterval(()=>{
+    S.tv--;
+    el.textContent=S.tv+'s';
+    if(S.tv<=10)el.classList.add('hot');
+    if(S.tv<=0){clearInterval(S.tmr);expire();}
+  },1000);
+}
+function expire(){
+  if(!S.ans){S.ans=true;S.sc.w++;S.solved++;highlight(-1);showExp();document.getElementById('nextBtn').classList.add('show');document.getElementById('skipBtn').style.display='none';}
+}
+function pick(i){
+  if(S.ans)return;S.ans=true;clearInterval(S.tmr);
+  const q=S.qs[S.qi];
+  document.querySelectorAll('.opt').forEach(o=>o.classList.add('off'));
+  if(i===q.a){document.querySelectorAll('.opt')[i].classList.add('right');S.sc.c++;S.correct++;S.xp+=5;}
+  else{document.querySelectorAll('.opt')[i].classList.add('wrong');document.querySelectorAll('.opt')[q.a].classList.add('right');S.sc.w++;S.wrong++;}
+  S.solved++;showExp();document.getElementById('nextBtn').classList.add('show');document.getElementById('skipBtn').style.display='none';
+}
+function highlight(sel){
+  const q=S.qs[S.qi];
+  document.querySelectorAll('.opt').forEach(o=>o.classList.add('off'));
+  const opts=document.querySelectorAll('.opt');
+  if(opts[q.a])opts[q.a].classList.add('right');
+  if(sel>=0&&sel!==q.a&&opts[sel])opts[sel].classList.add('wrong');
+}
+function showExp(){
+  const q=S.qs[S.qi];
+  document.getElementById('expTxt').textContent=q.e||'Correct: '+q.o[q.a];
+  document.getElementById('expBox').style.display='block';
+}
+function nextQ(){S.qi++;renderQ();}
+function skip(){S.sc.w++;S.solved++;S.qi++;renderQ();}
+
+// ══════════════════════════════════════════════════
+// RESULT
+// ══════════════════════════════════════════════════
+function showResult(){
+  clearInterval(S.tmr);S.quizzes++;
+  const tot=S.sc.c+S.sc.w;
+  const pct=tot>0?Math.round((S.sc.c/tot)*100):0;
+  S.history.unshift({t:S.qtitle,p:pct,d:new Date().toLocaleDateString('en-PK')});
+  document.getElementById('rPct').textContent=pct+'%';
+  const col=pct>=70?'var(--p3)':pct>=50?'var(--pa)':'var(--pr)';
+  document.getElementById('rPct').style.color=col;
+  document.getElementById('rArc').style.stroke=col;
+  setTimeout(()=>{document.getElementById('rArc').style.strokeDashoffset=376.99-(pct/100)*376.99;},100);
+  document.getElementById('rEmoji').textContent=pct>=80?'🏆':pct>=60?'👍':'📚';
+  document.getElementById('rTitle').textContent=pct>=80?'Excellent!':pct>=60?'Good Job!':'Keep Practicing!';
+  document.getElementById('rSub').textContent=pct>=70?'You are exam ready! Great work!':'Review weak areas and try again.';
+  document.getElementById('rC').textContent=S.sc.c;
+  document.getElementById('rW').textContent=S.sc.w;
+  document.getElementById('rT').textContent=tot;
+  updateLevel();SHOW('result');
+}
+function retake(){S.qi=0;S.sc={c:0,w:0};S.ans=false;S.qs=[...S.qs].sort(()=>Math.random()-.5);SHOW('quiz');renderQ();}
+
+// ══════════════════════════════════════════════════
+// PROGRESS
+// ══════════════════════════════════════════════════
+function renderProg(){
+  document.getElementById('pSol').textContent=S.solved;
+  document.getElementById('pCor').textContent=S.correct;
+  document.getElementById('pQz').textContent=S.quizzes;
+  const xpPct=Math.min(100,((S.xp%1000)/1000)*100);
+  document.getElementById('xpBar').style.width=xpPct+'%';
+  document.getElementById('xpLbl').textContent=S.xp+' XP';
+  const subjs=[
+    {n:'Pedagogy',p:72,c:'var(--p3)'},
+    {n:'English',p:65,c:'#1565C0'},
+    {n:'Mathematics',p:80,c:'var(--pt)'},
+    {n:'General Science',p:58,c:'var(--pr)'},
+    {n:'Pak Studies',p:75,c:'var(--pa)'},
+    {n:'Islamiyat',p:88,c:'var(--pp)'},
+    {n:'General Knowledge',p:61,c:'#E65100'},
+  ];
+  document.getElementById('perfBars').innerHTML=subjs.map(s=>`
+    <div class="perf-row">
+      <div class="pl-row">
+        <span class="pl-name">${s.n}</span>
+        <span class="pl-pct" style="color:${s.c}">${s.p}%</span>
+      </div>
+      <div class="pl-track">
+        <div class="pl-fill" style="width:${s.p}%;background:${s.c};"></div>
+      </div>
+    </div>
+  `).join('');
+  const rec=S.history.slice(0,5);
+  document.getElementById('recentQ').innerHTML=rec.length===0
+    ?'<div class="empty"><span class="empty-ic">📊</span><h3>No quizzes yet</h3><p>Start a quiz from Home to see your progress here.</p></div>'
+    :rec.map(r=>`
+      <div class="q-item" style="margin-bottom:8px;">
+        <div class="q-ic" style="background:${r.p>=70?'var(--surf3)':'var(--pr2)'}">${r.p>=70?'✅':'📝'}</div>
+        <div class="q-info"><h4>${r.t}</h4><p>${r.d}</p></div>
+        <span style="font-size:15px;font-weight:800;color:${r.p>=70?'var(--p3)':'var(--pr)'};">${r.p}%</span>
+      </div>
+    `).join('');
+}
+
+// ══════════════════════════════════════════════════
+// BOOKMARKS
+// ══════════════════════════════════════════════════
+function renderBM(){
+  document.getElementById('bmBody').innerHTML=S.bookmarks.length===0
+    ?'<div class="empty"><span class="empty-ic">🔖</span><h3>No saved questions</h3><p>Bookmark questions during a quiz to review them here anytime, even offline.</p></div>'
+    :S.bookmarks.map((q,i)=>`
+      <div class="qz-card" style="margin:0 0 12px;">
+        <span class="qz-tag">#${i+1}</span>
+        <div class="qz-q" style="font-size:14px;margin-top:8px;">${q.q}</div>
+        <div style="margin-top:10px;padding:10px 12px;background:var(--surf3);border-radius:10px;font-size:13px;color:var(--p2);font-weight:700;">Correct: ${q.o[q.a]}</div>
+        <div style="margin-top:6px;font-size:12px;color:var(--text3);line-height:1.5;">${q.e}</div>
+      </div>
+    `).join('');
+}
+
+// ══════════════════════════════════════════════════
+// LEVEL
+// ══════════════════════════════════════════════════
+function updateLevel(){
+  const lvl=Math.max(1,Math.floor(S.xp/200)+1);
+  document.getElementById('levelBadge').textContent='Level '+lvl;
+  document.getElementById('hSolved').textContent=S.solved;
+}
+
+// ══════════════════════════════════════════════════
+// PWA
+// ══════════════════════════════════════════════════
+let dPr=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();dPr=e;
+  setTimeout(()=>{document.getElementById('installBanner').style.display='flex';},4000);
+});
+function installPWA(){
+  if(dPr){dPr.prompt();dPr.userChoice.then(()=>{dPr=null;document.getElementById('installBanner').style.display='none';});}
+}
+
+// ══════════════════════════════════════════════════
+// OFFLINE
+// ══════════════════════════════════════════════════
+function chkOnline(){document.getElementById('offlineBar').classList.toggle('on',!navigator.onLine);}
+window.addEventListener('online',chkOnline);
+window.addEventListener('offline',chkOnline);
+
+// ══════════════════════════════════════════════════
+// SERVICE WORKER
+// ══════════════════════════════════════════════════
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+updateLevel();
+</script>
+</body>
+</html>
